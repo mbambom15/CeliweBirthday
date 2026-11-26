@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2a0a3d">
+<title>Happy Birthday, Celiwe</title>
+<link rel="preload" as="image" href="images/celiwe1.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Figtree:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#2a0a3d; --grape:#4b1578; --orchid:#a64bd6; --pink:#ff4fa3; --blush:#ffd3ea; --lilac:#ead7ff;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Figtree",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--plum);color:var(--lilac);font-family:var(--body);font-size:1.0625rem;line-height:1.6;overflow-x:hidden}
+body:not(.ready){overflow:hidden;height:100svh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;
+  background:radial-gradient(60vmax 60vmax at 85% -10%,rgba(255,79,163,.45),transparent 60%),
+             radial-gradient(70vmax 70vmax at -10% 40%,rgba(166,75,214,.5),transparent 60%),var(--plum)}
+h1,h2{font-family:var(--display);line-height:.95;letter-spacing:-.02em}
+
+/* Loading screen: the page is revealed once, when everything is ready */
+#loader{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:var(--plum);transition:opacity .6s ease}
+#loader i{width:44px;height:44px;border-radius:50%;border:4px solid var(--grape);border-top-color:var(--pink);animation:spin .9s linear infinite}
+body.ready #loader{opacity:0;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;padding:4rem min(6vw,5rem)}
+.hero h1{font-size:clamp(3.5rem,11vw,9rem);font-weight:800;color:#fff}
+.hero h1 span{display:block;background:linear-gradient(90deg,var(--pink),var(--orchid));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin-top:1.5rem;max-width:34ch;font-size:1.25rem;color:var(--blush)}
+.hero .tag{margin-top:2rem;display:inline-block;padding:.6rem 1.2rem;border-radius:99px;background:var(--pink);color:var(--plum);font-weight:500;text-decoration:none}
+.hero .tag:focus-visible,.hero .tag:hover{background:#fff;outline:3px solid var(--blush);outline-offset:3px}
+
+/* Photos */
+.photo{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--grape),var(--orchid) 60%,var(--pink))}
+.photo img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.photo .ph{position:relative;aspect-ratio:4/5;height:100%;display:grid;place-items:center;font-family:var(--display);font-size:1.1rem;color:var(--blush);text-align:center;padding:1rem}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1.1rem 1rem;font-family:var(--display);font-size:1.05rem;line-height:1.2;color:#fff;background:linear-gradient(to top,rgba(42,10,61,.88),transparent)}
+.main-photo .cap{padding-bottom:1.6rem;font-size:1.25rem;text-align:center}
+
+/* One simple reveal: fade and rise (cheap on phones) */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+.main-photo{--r:.75;aspect-ratio:var(--r);border-radius:50% 50% 1.5rem 1.5rem/38% 38% 1.5rem 1.5rem;width:min(100%,calc(80svh*var(--r)));justify-self:center;box-shadow:0 30px 80px rgba(255,79,163,.35)}
+
+/* Gallery */
+.gallery{padding:6rem min(6vw,5rem)}
+.gallery h2{font-size:clamp(2.5rem,6vw,4.5rem);color:#fff;max-width:14ch;margin-bottom:3rem}
+.grid{column-count:3;column-gap:1.25rem}
+.grid .photo{break-inside:avoid;margin:0 0 1.25rem;border-radius:1.25rem}
+.grid .photo img{position:static;height:auto}
+
+/* Message */
+.message{padding:6rem min(6vw,5rem) 7rem;text-align:center}
+.message h2{font-size:clamp(2.2rem,5vw,4rem);color:#fff;margin-bottom:1.5rem}
+.message p{max-width:52ch;margin:0 auto;font-size:1.2rem;color:var(--blush)}
+footer{padding:2rem;text-align:center;color:var(--orchid);font-size:.95rem}
+
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;gap:2rem;padding:2.5rem 1.25rem}
+  .main-photo{max-width:340px;order:-1}
+  .gallery{padding:4rem 1.25rem}
+  .grid{column-count:2;column-gap:.75rem}
+  .grid .photo{margin-bottom:.75rem}
+  .cap{font-size:.95rem;padding:2rem .8rem .7rem}
+  .message{padding:4rem 1.25rem 5rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  #loader i{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<div id="loader" aria-label="Loading"><i></i></div>
+
+<header class="hero">
+  <div>
+    <h1>Happy <span>Birthday,</span> Celiwe</h1>
+    <p id="intro">Today is all about you.</p>
+    <a class="tag" href="#gallery">See the memories</a>
+  </div>
+  <figure class="photo main-photo reveal" id="hero-photo"></figure>
+</header>
+
+<section class="gallery" id="gallery">
+  <h2>Mirror, Mirror on the wall.</h2>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="message">
+  <h2>Here’s to you</h2>
+  <p id="note">Write your birthday message here.</p>
+</section>
+
+<footer id="foot">Happy Birthday Celiwe! </footer>
+
+<script>
+/* ===== Edit these ===== */
+const CONFIG = {
+  intro: "Today is all about you.",
+  note: "Greetings Celiwe, I come bearing many fortunes. Happy Birthday Celiwe, I hope you have a good day. Thanks for everything and for being cool <3! Thank you for dad jokes. I hope God blesses you by making all your prayers come true. ",
+  footer: "Happy Birthday Celiwe Soldaat <3! ",
+  // Photos live in the "images" folder next to this file
+  photos: [
+    { src: "images/celiwe1.jpeg", caption: "Yayyy!" },
+    { src: "images/celiwe2.jpeg", caption: "Hehe" },
+    { src: "images/celiwe3.jpeg", caption: "This was so awkard" },
+    { src: "images/celiwe4.jpeg", caption: "I worked so hard for this picture" },
+    { src: "images/celiwe5.jpeg", caption: "I am a funny guy" },
+    { src: "images/celiwe6.jpeg", caption: "Big Baller" },
+    { src: "images/celiwe7.jpeg", caption: "How much money did we spend on games again?" },
+    { src: "images/celiwe8.jpeg", caption: "So worth it" },
+    { src: "images/celiwe9.jpeg", caption: "Yep" },
+    { src: "images/celiwe10.jpeg", caption: "Happy Birthday" }
+  ]
+};
+/* ====================== */
+
+document.getElementById("intro").textContent = CONFIG.intro;
+document.getElementById("note").textContent = CONFIG.note;
+document.getElementById("foot").textContent = CONFIG.footer;
+
+// Put a photo and its caption in a figure; resolves when the image has loaded (or failed)
+function fill(figure, photo, label) {
+  const img = new Image();
+  img.alt = label;
+  img.decoding = "async";
+  const done = new Promise(resolve => {
+    img.onload = resolve;
+    img.onerror = () => {
+      img.remove();
+      const p = document.createElement("div");
+      p.className = "ph";
+      p.textContent = "Photo not found: " + photo.src;
+      figure.appendChild(p);
+      resolve();
+    };
+  });
+  img.src = photo.src;
+  figure.appendChild(img);
+  if (photo.caption) {
+    const c = document.createElement("figcaption");
+    c.className = "cap";
+    c.textContent = photo.caption;
+    figure.appendChild(c);
+  }
+  return done;
+}
+
+const hero = document.getElementById("hero-photo");
+const grid = document.getElementById("grid");
+const loads = [fill(hero, CONFIG.photos[0], "Celiwe").then(() => {
+  const img = hero.querySelector("img");
+  if (img && img.naturalHeight) hero.style.setProperty("--r", img.naturalWidth / img.naturalHeight);
+})];
+
+CONFIG.photos.slice(1).forEach((photo, i) => {
+  const f = document.createElement("figure");
+  f.className = "photo reveal";
+  loads.push(fill(f, photo, "Celiwe, photo " + (i + 2)));
+  grid.appendChild(f);
+});
+
+// Wait for every photo and the fonts (max 6 seconds), then show the page once
+const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+const timeout = new Promise(r => setTimeout(r, 6000));
+
+Promise.race([Promise.all([...loads, fonts]), timeout]).then(() => {
+  document.body.classList.add("ready");
+  requestAnimationFrame(() => hero.classList.add("in"));
+  setTimeout(() => document.getElementById("loader").remove(), 700);
+
+  const items = grid.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: .15 });
+    items.forEach(el => io.observe(el));
+  } else {
+    items.forEach(el => el.classList.add("in"));
+  }
+});
+</script>
+</body>
+</html>
